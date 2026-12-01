@@ -3,6 +3,7 @@ package br.com.ampara.Produto;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -32,14 +33,14 @@ public class ProdutoController {
     }
 
     @PostMapping
-    public ResponseEntity<ProdutoResponse> cadastrar(@RequestBody Produto produto) {
+    public ResponseEntity<ProdutoResponse> cadastrar(@Valid @RequestBody Produto produto) {
         Produto salvo = produtoService.cadastrarProduto(produto);
         return ResponseEntity.status(HttpStatus.CREATED).body(new ProdutoResponse(salvo));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<ProdutoResponse> atualizar(@PathVariable Long id,
-                                                     @RequestBody Produto produto) {
+                                                     @Valid @RequestBody Produto produto) {
         Produto atualizado = produtoService.atualizarProduto(id, produto);
         return ResponseEntity.ok(new ProdutoResponse(atualizado));
     }

@@ -3,6 +3,7 @@ package br.com.ampara.Pessoa;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -32,14 +33,14 @@ public class PessoaController {
     }
 
     @PostMapping
-    public ResponseEntity<PessoaResponse> cadastrar(@RequestBody Pessoa pessoa) {
+    public ResponseEntity<PessoaResponse> cadastrar(@Valid @RequestBody Pessoa pessoa) {
         Pessoa salva = pessoaService.cadastrarPessoa(pessoa);
         return ResponseEntity.status(HttpStatus.CREATED).body(new PessoaResponse(salva));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<PessoaResponse> atualizar(@PathVariable Long id,
-                                                    @RequestBody Pessoa pessoa) {
+                                                    @Valid @RequestBody Pessoa pessoa) {
         Pessoa atualizada = pessoaService.atualizarPessoa(id, pessoa);
         return ResponseEntity.ok(new PessoaResponse(atualizada));
     }
