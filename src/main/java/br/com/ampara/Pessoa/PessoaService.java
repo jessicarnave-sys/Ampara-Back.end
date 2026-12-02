@@ -25,16 +25,20 @@ public class PessoaService {
                         HttpStatus.NOT_FOUND, "Pessoa não encontrada"));
     }
 
-    public Pessoa cadastrarPessoa(Pessoa pessoa) {
+    public Pessoa cadastrarPessoa(PessoaRequest request) {
+        Pessoa pessoa = new Pessoa();
+        pessoa.setNome(request.nome());
+        pessoa.setEmail(request.email());
+        pessoa.setTelefone(request.telefone());
         return pessoaRepository.save(pessoa);
     }
 
-    public Pessoa atualizarPessoa(Long id, Pessoa pessoaAtualizada) {
+    public Pessoa atualizarPessoa(Long id, PessoaRequest request) {
         Pessoa pessoaExistente = buscarPessoaPorId(id);
 
-        pessoaExistente.setNome(pessoaAtualizada.getNome());
-        pessoaExistente.setEmail(pessoaAtualizada.getEmail());
-        pessoaExistente.setTelefone(pessoaAtualizada.getTelefone());
+        pessoaExistente.setNome(request.nome());
+        pessoaExistente.setEmail(request.email());
+        pessoaExistente.setTelefone(request.telefone());
 
         return pessoaRepository.save(pessoaExistente);
     }

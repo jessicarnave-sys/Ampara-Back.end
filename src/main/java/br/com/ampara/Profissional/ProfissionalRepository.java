@@ -1,4 +1,6 @@
 package br.com.ampara.Profissional;
 
-public interface ProfissionalRepository {
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface ProfissionalRepository extends JpaRepository<Profissional, Long> {
 }

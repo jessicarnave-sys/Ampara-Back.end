@@ -33,15 +33,15 @@ public class PessoaController {
     }
 
     @PostMapping
-    public ResponseEntity<PessoaResponse> cadastrar(@Valid @RequestBody Pessoa pessoa) {
-        Pessoa salva = pessoaService.cadastrarPessoa(pessoa);
+    public ResponseEntity<PessoaResponse> cadastrar(@Valid @RequestBody PessoaRequest request) {
+        Pessoa salva = pessoaService.cadastrarPessoa(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(new PessoaResponse(salva));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<PessoaResponse> atualizar(@PathVariable Long id,
-                                                    @Valid @RequestBody Pessoa pessoa) {
-        Pessoa atualizada = pessoaService.atualizarPessoa(id, pessoa);
+                                                    @Valid @RequestBody PessoaRequest request) {
+        Pessoa atualizada = pessoaService.atualizarPessoa(id, request);
         return ResponseEntity.ok(new PessoaResponse(atualizada));
     }
 
